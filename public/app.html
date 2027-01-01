@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS SHOP — Dashboard</title>
+  <style>
+    body{margin:0;font-family:Arial,sans-serif;background:#0b1220;color:#f8fafc}
+    .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 20px;background:#111827;border-bottom:1px solid #1f2937}
+    .nav{display:flex;gap:8px;flex-wrap:wrap}
+    .nav-btn{padding:8px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;cursor:pointer}
+    .nav-btn.active{background:#2563eb;border-color:#2563eb;color:#fff}
+    .wrap{max-width:960px;margin:20px auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+    .card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px}
+    .btn{padding:9px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+    .btn-warn{background:#d97706}
+    .btn-sec{background:#1e293b;border:1px solid #334155}
+    input{padding:9px 11px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;margin-right:6px;margin-bottom:8px}
+    .receipt{border:1px solid #334155;border-radius:12px;padding:14px;margin-bottom:14px;background:#0f172a}
+    .hidden{display:none}
+    .toast{position:fixed;bottom:18px;right:18px;background:#0f172a;border:1px solid #334155;padding:10px 14px;border-radius:10px;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <strong>MS SHOP</strong>
+      <span id="userEmail" style="margin-left:10px;color:#94a3b8;font-size:13px"></span>
+      <span style="margin-left:10px;font-size:12px;color:#93c5fd">ID: <code id="userUniqueId">—</code></span>
+    </div>
+    <div class="nav">
+      <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-btn" data-tab="products">Products</button>
+      <button class="nav-btn" data-tab="wallet">Wallet</button>
+      <button class="nav-btn" data-tab="orders">Orders &amp; Keys</button>
+      <button class="nav-btn" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div id="expiryAlertBox" class="receipt hidden" style="border-color:#d97706;background:#451a03;">
+      <strong id="expiryAlertTitle">2 Days Left</strong>
+      <p id="expiryAlertMsg" style="margin:6px 0 10px;"></p>
+      <button class="btn btn-warn" id="renewNowBtn">Renew Plan</button>
+    </div>
+
+    <section id="tab-dashboard">
+      <div class="grid">
+        <div class="card"><div style="color:#94a3b8;font-size:12px">Wallet Balance</div><h2 id="balVal">$0.00</h2></div>
+        <div class="card"><div style="color:#94a3b8;font-size:12px">Active Orders</div><h2 id="activeOrdersVal">0</h2></div>
+        <div class="card">
+          <div style="color:#94a3b8;font-size:12px">Panel Toggle (localStorage)</div>
+          <div style="margin-top:8px"><button class="btn" id="masterToggleBtn">ON</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-products" class="hidden">
+      <h3>Catalog Plans</h3>
+      <div id="catalogList" class="grid"></div>
+    </section>
+
+    <section id="tab-wallet" class="hidden">
+      <div class="card" style="margin-bottom:14px">
+        <h3>Deposit via OxaPay</h3>
+        <input id="depositAmount" type="number" min="1" step="0.01" placeholder="Amount USD (e.g. 5)" />
+        <button class="btn" id="createDepositBtn">Create Invoice</button>
+        <div id="depositLinkBox" style="margin-top:8px"></div>
+      </div>
+      <div class="card">
+        <h3>Withdraw Request</h3>
+        <input id="withdrawAmount" type="number" min="1" step="0.01" placeholder="Amount USD" />
+        <input id="withdrawAddress" type="text" placeholder="Crypto Wallet Address" />
+        <button class="btn btn-sec" id="requestWithdrawBtn">Submit Withdrawal</button>
+      </div>
+    </section>
+
+    <section id="tab-orders" class="hidden">
+      <h3>Your Orders &amp; License Keys</h3>
+      <div id="ordersList"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
