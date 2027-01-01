@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS SHOP — Automated Panel</title>
+  <style>
+    body{margin:0;font-family:Arial,sans-serif;background:#0b1220;color:#f8fafc;display:grid;place-items:center;min-height:100vh;padding:16px}
+    .card{max-width:440px;width:100%;background:#111827;border:1px solid #1f2937;border-radius:16px;padding:24px}
+    h1{margin:0 0 6px;font-size:24px}
+    p{color:#94a3b8;font-size:14px;margin:0 0 18px}
+    .tabs{display:flex;gap:8px;margin-bottom:16px}
+    .tab{flex:1;padding:10px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;border-radius:8px;cursor:pointer;font-weight:700}
+    .tab.active{background:#2563eb;border-color:#2563eb;color:#fff}
+    input{width:100%;box-sizing:border-box;padding:11px 12px;margin-bottom:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff}
+    .btn{width:100%;padding:11px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;margin-top:4px}
+    .btn-sec{background:#1e293b;border:1px solid #334155}
+    .row{display:flex;gap:8px}
+    .hidden{display:none}
+    .toast{position:fixed;bottom:18px;right:18px;background:#0f172a;border:1px solid #334155;padding:10px 14px;border-radius:10px;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>MS SHOP</h1>
+    <p>Self-managed automated panel with OTP, OxaPay crypto &amp; license activation.</p>
+
+    <div class="tabs">
+      <button class="tab active" id="tabLogin">Login</button>
+      <button class="tab" id="tabSignup">Register</button>
+      <button class="tab" id="tabReset">Reset</button>
+    </div>
+
+    <div id="viewLogin">
+      <input id="loginEmail" type="email" placeholder="Email" />
+      <input id="loginPass" type="password" placeholder="Password" />
+      <button class="btn" id="loginBtn">Login to Panel</button>
+    </div>
+
+    <div id="viewSignup" class="hidden">
+      <input id="regEmail" type="email" placeholder="Email" />
+      <input id="regPass" type="password" placeholder="Password (min 6 chars)" />
+      <div class="row">
+        <input id="regOtp" type="text" placeholder="6-digit OTP" />
+        <button class="btn btn-sec" id="sendRegOtpBtn" style="width:140px">Send OTP</button>
+      </div>
+      <button class="btn" id="verifySignupBtn">Verify &amp; Create Account</button>
+    </div>
+
+    <div id="viewReset" class="hidden">
+      <input id="resetEmail" type="email" placeholder="Registered Email" />
+      <div class="row">
+        <input id="resetOtp" type="text" placeholder="6-digit OTP" />
+        <button class="btn btn-sec" id="sendResetOtpBtn" style="width:140px">Send OTP</button>
+      </div>
+      <input id="resetNewPass" type="password" placeholder="New Password" />
+      <button class="btn" id="confirmResetBtn">Reset Password</button>
+    </div>
+
+    <button class="btn btn-sec" style="margin-top:14px" onclick="location.href='/admin'">Admin Panel</button>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
